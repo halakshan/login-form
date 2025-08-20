@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .form-container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 15px;
+      position: relative;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #444;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      outline: none;
+      transition: border 0.3s;
+    }
+    input:focus {
+      border-color: #007bff;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: 4px;
+      display: none;
+    }
+    .success {
+      color: green;
+      font-size: 15px;
+      text-align: center;
+      margin-top: 15px;
+      display: none;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #007bff;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Register</h2>
+    <form id="myForm">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="name" required>
+        <span class="error" id="nameError">Name is required</span>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" required>
+        <span class="error" id="emailError">Enter a valid email</span>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" id="phone" required>
+        <span class="error" id="phoneError">Enter a valid phone (10 digits)</span>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" required>
+        <span class="error" id="passwordError">Password must be 6+ chars, include a number</span>
+      </div>
+      <button type="submit">Submit</button>
+      <p class="success" id="successMessage">Form submitted successfully!</p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("myForm");
+
+    const nameField = document.getElementById("name");
+    const emailField = document.getElementById("email");
+    const phoneField = document.getElementById("phone");
+    const passwordField = document.getElementById("password");
+
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const phoneError = document.getElementById("phoneError");
+    const passwordError = document.getElementById("passwordError");
+    const successMessage = document.getElementById("successMessage");
+
+    function validateName() {
+      if (nameField.value.trim() === "") {
+        nameError.style.display = "block";
+        return false;
+      }
+      nameError.style.display = "none";
+      return true;
+    }
+
+    function validateEmail() {
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailField.value.match(emailPattern)) {
+        emailError.style.display = "block";
+        return false;
+      }
+      emailError.style.display = "none";
+      return true;
+    }
+
+    function validatePhone() {
+      const phonePattern = /^[0-9]{10}$/;
+      if (!phoneField.value.match(phonePattern)) {
+        phoneError.style.display = "block";
+        return false;
+      }
+      phoneError.style.display = "none";
+      return true;
+    }
+
+    function validatePassword() {
+      const passwordPattern = /^(?=.*[0-9]).{6,}$/;
+      if (!passwordField.value.match(passwordPattern)) {
+        passwordError.style.display = "block";
+        return false;
+      }
+      passwordError.style.display = "none";
+      return true;
+    }
+
+    // Add real-time validation
+    nameField.addEventListener("blur", validateName);
+    emailField.addEventListener("blur", validateEmail);
+    phoneField.addEventListener("blur", validatePhone);
+    passwordField.addEventListener("blur", validatePassword);
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let valid = true;
+      if (!validateName()) valid = false;
+      if (!validateEmail()) valid = false;
+      if (!validatePhone()) valid = false;
+      if (!validatePassword()) valid = false;
+
+      if (valid) {
+        successMessage.style.display = "block";
+        form.reset();
+      } else {
+        successMessage.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
